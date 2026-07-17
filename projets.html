@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projets | Laurent FAGNIHOUN</title>
+    <link rel="icon" href="assets/favicon.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-primary: #ffffff;
+        --bg-secondary: #f5f5f7;
+        --text-primary: #1d1d1f;
+        --text-secondary: #86868b;
+        --accent: #0071e3;
+        --accent-gradient: linear-gradient(135deg, #0071e3, #41a5ff);
+        --card-bg: rgba(255, 255, 255, 0.7);
+        --card-border: rgba(0, 0, 0, 0.08);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+        --blur: 20px;
+        --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      [data-theme="dark"] {
+        --bg-primary: #000000;
+        --bg-secondary: #161617;
+        --text-primary: #f5f5f7;
+        --text-secondary: #86868b;
+        --accent: #0071e3;
+        --accent-gradient: linear-gradient(135deg, #0071e3, #2997ff);
+        --card-bg: rgba(22, 22, 23, 0.7);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition: var(--transition);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .text-gradient {
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .navbar-glass {
+        background: var(--card-bg);
+        backdrop-filter: blur(var(--blur));
+        -webkit-backdrop-filter: blur(var(--blur));
+        border-bottom: 1px solid var(--card-border);
+        transition: var(--transition);
+        z-index: 1050;
+      }
+
+      .glass-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(var(--blur));
+        -webkit-backdrop-filter: blur(var(--blur));
+        border: 1px solid var(--card-border);
+        box-shadow: var(--glass-shadow);
+        border-radius: 16px;
+        transition: var(--transition);
+        height: 100%;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent);
+      }
+
+      .btn-filter {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--card-border);
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .btn-filter.active,
+      .btn-filter:hover {
+        background: var(--text-primary);
+        color: var(--bg-primary);
+        border-color: var(--text-primary);
+      }
+
+      .badge-tech {
+        background: rgba(0, 113, 227, 0.1);
+        color: var(--accent);
+        border: 1px solid rgba(0, 113, 227, 0.2);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-right: 5px;
+        margin-bottom: 5px;
+        display: inline-block;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glass py-3"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-3 text-gradient" href="index.html"
+          >LF</a
+        >
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list fs-2 text-primary"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a
+                class="nav-link text-primary fw-semibold px-3"
+                href="index.html"
+                >Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-primary fw-semibold px-3"
+                href="about.html"
+                >À propos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-primary fw-semibold px-3 active"
+                href="projets.html"
+                >Projets</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-primary fw-semibold px-3"
+                href="contact.html"
+                >Contact</a
+              >
+            </li>
+            <li class="nav-item ms-lg-3">
+              <button
+                id="themeToggle"
+                class="btn btn-link nav-link text-primary"
+              >
+                <i class="bi bi-moon-stars-fill fs-5"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PROJETS HERO -->
+    <section class="pt-5 mt-5">
+      <div class="container py-5">
+        <div class="text-center mb-5 reveal">
+          <h1 class="display-4 fw-bold mb-3">
+            Mes <span class="text-gradient">Réalisations</span>
+          </h1>
+          <p class="text-secondary lead">
+            Découvrez mes travaux pratiques et projets académiques réalisés à
+            l'EIG Bénin.
+          </p>
+
+          <!-- Filtres -->
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+            <button class="btn-filter active" onclick="filterProjects('all')">
+              Tous
+            </button>
+            <button class="btn-filter" onclick="filterProjects('frontend')">
+              Front-End
+            </button>
+            <button class="btn-filter" onclick="filterProjects('backend')">
+              Back-End
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille des 4 Projets -->
+        <div class="row g-4 reveal">
+          <!-- Projet 1: E-Commerce -->
+          <div class="col-md-6 project-item" data-category="backend">
+            <div
+              class="p-4 glass-card d-flex flex-column justify-content-between h-100"
+            >
+              <div>
+                <div
+                  class="d-flex justify-content-between align-items-start mb-3"
+                >
+                  <div class="bi bi-cart-fill fs-2 text-gradient"></div>
+                  <a href="#" class="text-primary fs-4"
+                    ><i class="bi bi-github"></i
+                  ></a>
+                </div>
+                <h3 class="fw-bold h4 mb-2">Plateforme E-Commerce</h3>
+                <p class="text-secondary small">
+                  Développement complet d'une boutique en ligne comprenant la
+                  gestion de catalogue produits, un système de panier dynamique
+                  et l'authentification sécurisée des utilisateurs.
+                </p>
+              </div>
+              <div class="mt-4">
+                <span class="badge-tech">PHP / Laravel</span>
+                <span class="badge-tech">MySQL</span>
+                <span class="badge-tech">Bootstrap 5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projet 2: Gestion de Base de Données -->
+          <div class="col-md-6 project-item" data-category="backend">
+            <div
+              class="p-4 glass-card d-flex flex-column justify-content-between h-100"
+            >
+              <div>
+                <div
+                  class="d-flex justify-content-between align-items-start mb-3"
+                >
+                  <div
+                    class="bi bi-database-fill-gear fs-2 text-gradient"
+                  ></div>
+                  <a href="#" class="text-primary fs-4"
+                    ><i class="bi bi-github"></i
+                  ></a>
+                </div>
+                <h3 class="fw-bold h4 mb-2">Système de Gestion Scolaire</h3>
+                <p class="text-secondary small">
+                  Modélisation et requêtage SQL d'une infrastructure pour
+                  administrer les inscriptions, les notes et les plannings au
+                  sein d'un établissement d'enseignement.
+                </p>
+              </div>
+              <div class="mt-4">
+                <span class="badge-tech">SQL / MySQL</span>
+                <span class="badge-tech">Conception MCD</span>
+                <span class="badge-tech">Administration</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projet 3: ToDo Application -->
+          <div class="col-md-6 project-item" data-category="frontend">
+            <div
+              class="p-4 glass-card d-flex flex-column justify-content-between h-100"
+            >
+              <div>
+                <div
+                  class="d-flex justify-content-between align-items-start mb-3"
+                >
+                  <div class="bi bi-check2-square fs-2 text-gradient"></div>
+                  <a href="#" class="text-primary fs-4"
+                    ><i class="bi bi-github"></i
+                  ></a>
+                </div>
+                <h3 class="fw-bold h4 mb-2">
+                  Gestionnaire de Tâches Dynamique
+                </h3>
+                <p class="text-secondary small">
+                  Application interactive permettant de créer, modifier, filtrer
+                  et sauvegarder des objectifs quotidiens à l'aide d'une
+                  interface utilisateur fluide et réactive.
+                </p>
+              </div>
+              <div class="mt-4">
+                <span class="badge-tech">HTML5 / CSS3</span>
+                <span class="badge-tech">JavaScript</span>
+                <span class="badge-tech">Local Storage</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projet 4: Portfolio Premium -->
+          <div class="col-md-6 project-item" data-category="frontend">
+            <div
+              class="p-4 glass-card d-flex flex-column justify-content-between h-100"
+            >
+              <div>
+                <div
+                  class="d-flex justify-content-between align-items-start mb-3"
+                >
+                  <div
+                    class="bi bi-person-bounding-box fs-2 text-gradient"
+                  ></div>
+                  <a href="#" class="text-primary fs-4"
+                    ><i class="bi bi-github"></i
+                  ></a>
+                </div>
+                <h3 class="fw-bold h4 mb-2">Portfolio Professionnel</h3>
+                <p class="text-secondary small">
+                  Conception de ce site vitrine au design inspiré de
+                  l'écosystème Apple avec transitions fluides, gestion du dark
+                  mode natif et architecture responsive adaptative.
+                </p>
+              </div>
+              <div class="mt-4">
+                <span class="badge-tech">Bootstrap 5</span>
+                <span class="badge-tech">UI/UX Design</span>
+                <span class="badge-tech">Git / GitHub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5 border-top border-secondary">
+      <div class="container text-center">
+        <p class="text-secondary small mb-0">
+          &copy; 2026 Laurent FAGNIHOUN. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const currentTheme = localStorage.getItem("theme") || "dark";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      themeToggle.querySelector("i").className =
+        currentTheme === "dark"
+          ? "bi bi-sun-fill fs-5"
+          : "bi bi-moon-stars-fill fs-5";
+
+      themeToggle.addEventListener("click", () => {
+        let theme = document.documentElement.getAttribute("data-theme");
+        let newTheme = theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        themeToggle.querySelector("i").className =
+          newTheme === "dark"
+            ? "bi bi-sun-fill fs-5"
+            : "bi bi-moon-stars-fill fs-5";
+      });
+
+      function filterProjects(category) {
+        const items = document.querySelectorAll(".project-item");
+        const buttons = document.querySelectorAll(".btn-filter");
+
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        items.forEach((item) => {
+          if (
+            category === "all" ||
+            item.getAttribute("data-category") === category
+          ) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
